@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anika Bushra | Student Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #F7F3EE;
+      --bg-card: #EFE8DF;
+      --bg-pill: #E4D8CA;
+      --border-soft: rgba(124, 90, 67, 0.22);
+      --text-primary: #2D2118;
+      --text-secondary: #5E4B3E;
+      --accent-coffee: #7C5A43;
+      --accent-warm: #9C7458;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Minimal Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 243, 238, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 14px 22px;
+    }
+
+    .nav-container {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-coffee);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--accent-coffee);
+    }
+
+    .brand-info h2 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .brand-info span {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--accent-warm);
+      letter-spacing: 0.6px;
+    }
+
+    .menu-btn {
+      background: none;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 6px 10px;
+      color: var(--accent-coffee);
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.2s;
+    }
+
+    .menu-btn:hover {
+      background: var(--bg-card);
+    }
+
+    .dropdown-nav {
+      display: none;
+      max-width: 680px;
+      margin: 12px auto 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .dropdown-nav.open {
+      display: flex;
+    }
+
+    .dropdown-nav a {
+      text-decoration: none;
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .dropdown-nav a:hover {
+      color: var(--accent-coffee);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+    }
+
+    /* Centered Top Profile Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 34px;
+      padding: 28px 20px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+    }
+
+    .avatar {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-coffee);
+      padding: 4px;
+      background-color: var(--bg-main);
+      margin: 0 auto 16px;
+      display: block;
+      box-shadow: 0 10px 24px rgba(74, 53, 37, 0.1);
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-coffee);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .academic-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .acad-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background-color: var(--bg-pill);
+      color: var(--text-primary);
+      border: 1px solid var(--border-soft);
+      font-weight: 500;
+    }
+
+    .hero-bio {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      max-width: 560px;
+      margin: 0 auto;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    /* Editorial Cards */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 24px 22px;
+      margin-bottom: 20px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(74, 53, 37, 0.06);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .pill-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: var(--bg-pill);
+      color: var(--accent-coffee);
+      border: 1px solid var(--border-soft);
+      font-weight: 500;
+    }
+
+    .meta-right {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--accent-warm);
+    }
+
+    .card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.72;
+    }
+
+    .card strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Expandable Details */
+    details {
+      margin-top: 14px;
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent-coffee);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .extra-info {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+    }
+
+    /* Skills Chips */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .skill-chip {
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-soft);
+      color: var(--text-primary);
+      padding: 6px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Experience Timeline */
+    .exp-item {
+      padding-left: 14px;
+      border-left: 2px solid var(--accent-warm);
+      margin-top: 14px;
+    }
+
+    .exp-role {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .exp-org {
+      font-size: 13.5px;
+      color: var(--accent-coffee);
+      margin-bottom: 4px;
+    }
+
+    /* Contact Button */
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background-color: var(--accent-coffee);
+      color: #F7F3EE;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .contact-btn:hover {
+      background-color: #634633;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--accent-warm);
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 28px;
+      }
+      .avatar {
+        width: 115px;
+        height: 115px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-mark">AB</div>
+        <div class="brand-info">
+          <h2>ANIKA BUSHRA</h2>
+          <span>STUDENT PORTFOLIO • RAJSHAHI</span>
+        </div>
+      </div>
+      <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+    </div>
+    <nav class="dropdown-nav" id="navMenu">
+      <a href="#about" onclick="toggleMenu()">01 / About</a>
+      <a href="#education" onclick="toggleMenu()">02 / Education</a>
+      <a href="#experience" onclick="toggleMenu()">03 / Experience</a>
+      <a href="#skills" onclick="toggleMenu()">04 / Skills</a>
+      <a href="#contact" onclick="toggleMenu()">05 / Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Top Profile Section: Picture -> Name -> Roll/Class/Section -> 5 Lines Bio -->
+    <section class="hero" id="about">
+      <img src="anika.jpg" alt="ANIKA BUSHRA" class="avatar" />
+      <span class="eyebrow">Dimension 01 — Student Identity</span>
+      <h1>ANIKA BUSHRA</h1>
+
+      <div class="academic-badges">
+        <span class="acad-pill">Roll: 303</span>
+        <span class="acad-pill">Class: XI</span>
+        <span class="acad-pill">Section: Tagar</span>
+      </div>
+
+      <p class="hero-bio">
+        I am a student with a passion for learning and exploring new things. I enjoy debating, public speaking, and taking part in extracurricular activities. I love sharing ideas, meeting new people, and gaining new experiences. I am always eager to grow and challenge myself.
+      </p>
+    </section>
+
+    <!-- 02 / Education -->
+    <article class="card" id="education">
+      <div class="card-header">
+        <span class="pill-tag">02 / Education</span>
+        <span class="meta-right">2014 – Present</span>
+      </div>
+      <h3>Educational Journey</h3>
+      <p>
+        Pursuing academic studies at <strong>Rajshahi Cantonment Public School & College (2014–Present)</strong>, currently in Class XI (Section: Tagar, Roll: 303), building a strong foundation in disciplined learning, communication, and co-curricular leadership.
+      </p>
+      <details>
+        <summary>View Academic Details ⌄</summary>
+        <div class="extra-info">
+          <div><strong>Institution:</strong> RCPSC</div>
+          <div><strong>Class:</strong> XI</div>
+          <div><strong>Section:</strong> Tagar</div>
+          <div><strong>Roll:</strong> 303</div>
+        </div>
+      </details>
+    </article>
+
+    <!-- 03 / Experience -->
+    <article class="card" id="experience">
+      <div class="card-header">
+        <span class="pill-tag">03 / Experience</span>
+        <span class="meta-right">Leadership & Debate</span>
+      </div>
+      <h3>Club & Leadership Roles</h3>
+      <div class="exp-item">
+        <div class="exp-role">Secretary of D&D Workshop</div>
+        <div class="exp-org">Rajshahi Cantonment Public Debaters • Current</div>
+        <p>Organizing debate and dialogue workshops, mentoring speakers, and coordinating club sessions.</p>
+      </div>
+      <div class="exp-item">
+        <div class="exp-role">Former Club President</div>
+        <div class="exp-org">Rajshahi Cantonment Public Debaters</div>
+        <p>Led club initiatives, represented the institution in debating events, and fostered a collaborative speaking culture.</p>
+      </div>
+    </article>
+
+    <!-- 04 / Skills & Interests -->
+    <article class="card" id="skills">
+      <div class="card-header">
+        <span class="pill-tag">04 / Skills</span>
+        <span class="meta-right">Core Strengths</span>
+      </div>
+      <h3>Skills & Creative Pursuits</h3>
+      <p>
+        A blend of structured communication, organizational leadership, scientific curiosity, and artistic expression.
+      </p>
+      <div class="skills-grid">
+        <span class="skill-chip">Debating</span>
+        <span class="skill-chip">Public Speaking</span>
+        <span class="skill-chip">Leadership</span>
+        <span class="skill-chip">Organization</span>
+        <span class="skill-chip">Science Projects</span>
+        <span class="skill-chip">Arts</span>
+      </div>
+    </article>
+
+    <!-- 05 / Contact -->
+    <article class="card" id="contact">
+      <div class="card-header">
+        <span class="pill-tag">05 / Contact</span>
+        <span class="meta-right">Get in Touch</span>
+      </div>
+      <h3>Connect With Me</h3>
+      <p>
+        Open to academic discussions, debate collaborations, and constructive ideas.
+      </p>
+      <a href="mailto:anikabushra620@gmail.com" class="contact-btn">
+        ✉ anikabushra620@gmail.com
+      </a>
+    </article>
+
+    <footer>
+      ANIKA BUSHRA • STUDENT PORTFOLIO
+    </footer>
+  </main>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('navMenu').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
