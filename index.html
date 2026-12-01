@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANIKA BUSHRA - Student Profile</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #3b0764 100%);
+      color: #f8fafc;
+      padding: 24px;
+    }
+
+    .profile-card {
+      max-width: 560px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899, #f59e0b);
+    }
+
+    .avatar-wrapper {
+      width: 145px;
+      height: 145px;
+      margin: 0 auto 20px;
+      padding: 4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #ec4899, #facc15);
+      box-shadow: 0 10px 25px rgba(236, 72, 153, 0.35);
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background-color: #1e293b;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #38bdf8, #f472b6, #fde047);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .info-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-roll {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+    }
+
+    .badge-class {
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      color: #d8b4fe;
+    }
+
+    .badge-section {
+      background: rgba(244, 114, 182, 0.15);
+      border: 1px solid rgba(244, 114, 182, 0.4);
+      color: #f9a8d4;
+    }
+
+    .bio-box {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px 22px;
+      text-align: center;
+    }
+
+    .bio-box p {
+      color: #e2e8f0;
+      font-size: 15.5px;
+      line-height: 1.75;
+    }
+
+    .highlights {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 480px) {
+      .profile-card {
+        padding: 32px 20px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      .avatar-wrapper {
+        width: 125px;
+        height: 125px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="profile-card">
+    <div class="avatar-wrapper">
+      <img src="anika.jpg" alt="ANIKA BUSHRA" class="avatar" />
+    </div>
+
+    <h1>ANIKA BUSHRA</h1>
+
+    <div class="info-badges">
+      <span class="badge badge-roll">Roll: 303</span>
+      <span class="badge badge-class">Class: XI</span>
+      <span class="badge badge-section">Section: Tagar</span>
+    </div>
+
+    <div class="bio-box">
+      <p>
+        I am a student with a passion for learning and exploring new things. I enjoy debating, public speaking, and taking part in extracurricular activities. I love sharing ideas, meeting new people, and gaining new experiences. I am always eager to grow and challenge myself.
+      </p>
+    </div>
+
+    <div class="highlights">
+      <span class="tag">Debating</span>
+      <span class="tag">Public Speaking</span>
+      <span class="tag">Extracurricular Activities</span>
+    </div>
+  </div>
+</body>
+</html>
